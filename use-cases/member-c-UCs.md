@@ -22,7 +22,7 @@
 * **failure postconditions:** report marked as resolved   
 * **assumptions/open questions:** Moderation team split in two: review and action.
 
-### II. Register 
+### II. Register (developed in deep slice)
 
 * **goal:** create an account for a guest user  
 * **primary actor:** guest user  
