@@ -1,5 +1,6 @@
 ## 1. Use Case: Create Post
 
+| Attribute | Details |
 | :--- | :--- |
 | **Goal** | A registered user creates a post, optionally attaching media, so it becomes visible to their followers. |
 | **Primary Actor** | Registered User (Author) |
