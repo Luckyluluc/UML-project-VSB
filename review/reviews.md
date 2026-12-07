@@ -4,6 +4,7 @@
 None
 
 ## Deep slice B (Send private message)
+None
 
 ## Deep slice C (Register user)
 - added RegistrationService
