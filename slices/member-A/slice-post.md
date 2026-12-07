@@ -74,12 +74,21 @@
 * **H1:** Switching reaction type on the same post is assumed to replace the previous one.
 * **H2:** Guest Users cannot react to posts.
 
-* SEQUENCE DIAGRAM *
+### SEQUENCE DIAGRAM 
 
 
+<img width="606" height="447" alt="image" src="https://github.com/user-attachments/assets/799c08ea-599c-4258-b7c2-18a05d6f6ff7" />
 
 
+### COMMUNICATION DIAGRAM 
 
+
+<img width="790" height="165" alt="image" src="https://github.com/user-attachments/assets/4c1cb892-0764-4161-a568-6ed4ab69c046" />
+
+
+### Snapshot
+
+<img width="286" height="290" alt="image" src="https://github.com/user-attachments/assets/57f33f8c-76d2-4306-be40-f6d0762cc144" />
 
 
 
