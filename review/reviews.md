@@ -3,7 +3,7 @@
 ## Deep slice A (create post)
 None
 
-## Deep slice B (Send private message)
+## Deep slice B (follow a user)
 None
 
 ## Deep slice C (Register user)
