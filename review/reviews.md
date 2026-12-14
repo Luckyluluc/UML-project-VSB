@@ -10,6 +10,7 @@ None
 - added RegistrationService
 - added AccountRepository
 - added AuthenticationSystem
+- added Session
 - modified User
 - links between Report and User, as the reporter and as the moderator
 - link between ReportAction and User, as the moderator
@@ -23,6 +24,9 @@ AccountRepository:
 
 AuthenticationSystem:
 method: createSession(account)
+
+Session:
+attribute: token, startDate
 
 User: 
 - method: save()
