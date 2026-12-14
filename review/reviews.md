@@ -15,6 +15,7 @@ None
 - links between Report and User, as the reporter and as the moderator
 - link between ReportAction and User, as the moderator
 
+### Detail
 RegistrationService:
 method: register(email, username, password)
 
