@@ -1,0 +1,90 @@
+@startuml
+
+class RegistrationService {
++ register(email, username, password)
+}
+
+class AccountRepository {
+- accounts: User[]
+- accountCount: Int
++ findByEmail(email: String): User?
++ findByUsername(username: String): User?
+}
+
+class User {
+  - id: String
+  - username: String
+  - role: String
+  + createPost(content, media): Post
+  + reactTo(post, type): Reaction
+  + follow(otherUser): Follow
+  + sendMessage(to, content): PrivateMessage
+  + save()
+}
+
+class AuthenticationSystem {
++ createSession(account: User)
+}
+
+class Session {
+- token: String
+- startDate: Date
+}
+
+class Reaction {
+  - type: String
+}
+
+class Follow {
+- follower: User
+- followed: User
+- createdAt: Date
+}
+
+class PrivateMessage {
+  - content: String
+  - timestamp: DateTime
+}
+
+class Report {
+  - reason: String
+}
+
+class Post {
+  - id: String
+  - content: String
+  - timestamp: DateTime
+}
+
+class Media {
+  - url: String
+}
+
+class ReportAction {
+  - action: String
+}
+
+User "1" -- "*" Post : author
+User "1" -- "*" Reaction
+User "1" -- "*" Follow : follower
+User "1" -- "*" Follow : followed
+User "1" --- "*" PrivateMessage : sender
+User "1" -- "*" PrivateMessage : recipient
+
+
+
+Post "1" -- "0..1" Media: Attach
+Post "1" -- "*" Report
+Report "1" -- "0..1" ReportAction
+
+User "1" -- "0..*" Report: report
+User "1" -- "*" Report: moderate
+User "1" ----- "*" ReportAction: moderate
+
+
+RegistrationService "1" --|> "*" User: creates
+AuthenticationSystem "1" --|> "*" Session: creates
+RegistrationService "1" -- "1" AccountRepository: uses
+RegistrationService "1" -- "1" AuthenticationSystem: first_session
+AccountRepository "1" -- "1" AuthenticationSystem: checks
+@enduml
