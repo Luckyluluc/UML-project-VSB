@@ -12,12 +12,14 @@ None
 - added AuthenticationSystem
 - modified User
 
-RegistrationService: added register(email, username, password) method
+RegistrationService:
+method: register(email, username, password)
 
 AccountRepository:
-- attrbutes: a list of all accounts and the number of them.
+- attrbutes: a list of all accounts and their number.
 - methods: findByEmail(String email) and findByUsername(String username)
 
-AuthenticationSystem: added createSession(account) method
+AuthenticationSystem:
+method: createSession(account)
 
-User: added save(account) method 
+User: added save(account) method
