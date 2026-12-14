@@ -97,13 +97,13 @@ class PostController {
 
     public Post createPost(User author, String content, Media media) {
         if (!auth.isSessionValid(author.getId())) {
-            throw new SessionInvalidException("Session invalide pour l'utilisateur " + author.getId());
+            throw new SessionInvalidException("Invalid session for the user " + author.getId());
         }
         // Business rule: le post doit contenir du texte OU un média
         boolean hasText = content != null && !content.isBlank();
         boolean hasMedia = media != null;
         if (!hasText && !hasMedia) {
-            throw new EmptyPostException("Le post ne peut pas etre vide");
+            throw new EmptyPostException("The post cannot be empty");
         }
 
         idCounter++;
@@ -122,11 +122,11 @@ public class CreatePostEvidence {
         PostController controller = new PostController(new AlwaysValidAuth(), feed);
 
         // Positive check: normal behavior (success postcondition)
-        Post created = controller.createPost(alice, "Premier post !", null);
-        assertTrue(created != null, "Le post doit etre cree avec un contenu valide");
-        assertTrue(feed.getPosts().contains(created), "Le post doit etre ajoute au feed");
-        assertTrue(created.getAuthor() == alice, "Le lien author doit pointer vers l'auteur");
-        System.out.println("Test positif OK : post cree avec id=" + created.getId());
+        Post created = controller.createPost(alice, "First post !", null);
+        assertTrue(created != null, "The post must be created with valid content");
+        assertTrue(feed.getPosts().contains(created), "The post must be added to the feed");
+        assertTrue(created.getAuthor() == alice, "The “author” link must point to the author");
+        System.out.println("Positive test OK: post created with ID=" + created.getId());
 
         // Negative/boundary check: failure postcondition (empty content, no media)
         boolean exceptionThrown = false;
@@ -135,9 +135,9 @@ public class CreatePostEvidence {
         } catch (EmptyPostException e) {
             exceptionThrown = true;
         }
-        assertTrue(exceptionThrown, "Un post vide doit etre rejete");
-        assertTrue(feed.getPosts().size() == 1, "Aucun post supplementaire ne doit etre ajoute apres l'echec");
-        System.out.println("Test negatif OK : post vide correctement rejete, etat du systeme inchange");
+        assertTrue(exceptionThrown, "An empty post must be rejected");
+        assertTrue(feed.getPosts().size() == 1, "No additional posts may be added after the failure.");
+        System.out.println("Negative test OK: empty post correctly rejected, system status unchanged");
     }
 
     private static void assertTrue(boolean condition, String message) {
