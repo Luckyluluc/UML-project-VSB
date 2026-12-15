@@ -7,7 +7,15 @@ import java.util.List;
 
 class User {
     private final String id;
+    private final String email;
     private final String username;
+    private final String passwordHash;
+    private final boolean isPrivate;
+    private final boolean active;
+    private final Set<String> blockedUserIds = new HashSet<>();
+    private final List<FollowRelation> following = new ArrayList<>();
+    private final List<FollowRelation> followers = new ArrayList<>();
+
 
     public User(String id, String username) {
         this.id = id;

@@ -6,13 +6,11 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
-enum AccountStatus {
-    ACTIVE, DEACTIVATED
+record Session(String token, String username) {
 }
 
-record Session(String token, String username) {}
-
-record RegistrationResult(UserAccount account, Session session) {}
+record RegistrationResult(UserAccount account, Session session) {
+}
 
 class DuplicateUsernameException extends RuntimeException {
     DuplicateUsernameException(String username) {
@@ -20,13 +18,18 @@ class DuplicateUsernameException extends RuntimeException {
     }
 }
 
-class UserAccount {
+class User {
+    private final String id;
     private final String email;
     private final String username;
     private final String passwordHash;
-    private final AccountStatus status;
+    private final boolean isPrivate;
+    private final boolean active;
+    private final Set<String> blockedUserIds = new HashSet<>();
+    private final List<FollowRelation> following = new ArrayList<>();
+    private final List<FollowRelation> followers = new ArrayList<>();
 
-    private UserAccount(String email, String username, String passwordHash, AccountStatus status) {
+    private User(String email, String username, String passwordHash, AccountStatus status) {
         this.email = Objects.requireNonNull(email);
         this.username = Objects.requireNonNull(username);
         this.passwordHash = Objects.requireNonNull(passwordHash);
@@ -34,20 +37,27 @@ class UserAccount {
     }
 
     static UserAccount create(String email, String username, String passwordHash) {
-        return new UserAccount(email, username, passwordHash, AccountStatus.ACTIVE);
+        return new User(email, username, passwordHash, AccountStatus.ACTIVE);
     }
 
-    String getEmail() {return email;}
+    String getEmail() {
+        return email;
+    }
 
-    String getUsername() {return username;}
+    String getUsername() {
+        return username;
+    }
 
-    AccountStatus getStatus() {return status;}
+    AccountStatus getStatus() {
+        return status;
+    }
 }
 
 interface AccountRepository {
-    Optional<UserAccount> isEmailAvailable(String email);
-    Optional<UserAccount> isUsernameAvailable(String username);
-    UserAccount save(UserAccount account);
+    Optional<boolean> isEmailAvailable(String email);
+
+    Optional<boolean> isUsernameAvailable(String username);
+
     int count;
     ArrayList<UserAccount> accounts;
 }
@@ -64,6 +74,8 @@ class RegistrationService {
         this.accountRepository = Objects.requireNonNull(accountRepository);
         this.authenticationSystem = Objects.requireNonNull(authenticationSystem);
     }
+
+    UserAccount save(UserAccount account);
 
     // Maps to message 1: register(email, username, password)
     public RegistrationResult register(String email, String username, String password) {

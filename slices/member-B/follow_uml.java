@@ -11,7 +11,9 @@ enum FollowStatus {
 
 class User {
     private final String id;
+    private final String email;
     private final String username;
+    private final String passwordHash;
     private final boolean isPrivate;
     private final boolean active;
     private final Set<String> blockedUserIds = new HashSet<>();
@@ -25,10 +27,21 @@ class User {
         this.active = active;
     }
 
-    public String getId() { return id; }
-    public String getUsername() { return username; }
-    public boolean isPrivate() { return isPrivate; }
-    public boolean isActive() { return active; }
+    public String getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public boolean isPrivate() {
+        return isPrivate;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
 
     public void blockUser(User other) {
         blockedUserIds.add(other.getId());
@@ -38,10 +51,21 @@ class User {
         return blockedUserIds.contains(follower.getId());
     }
 
-    public void addFollowing(FollowRelation rel) { following.add(rel); }
-    public void addFollower(FollowRelation rel) { followers.add(rel); }
-    public List<FollowRelation> getFollowing() { return following; }
-    public List<FollowRelation> getFollowers() { return followers; }
+    public void addFollowing(FollowRelation rel) {
+        following.add(rel);
+    }
+
+    public void addFollower(FollowRelation rel) {
+        followers.add(rel);
+    }
+
+    public List<FollowRelation> getFollowing() {
+        return following;
+    }
+
+    public List<FollowRelation> getFollowers() {
+        return followers;
+    }
 }
 
 class FollowRelation {
@@ -57,10 +81,21 @@ class FollowRelation {
         this.status = status;
     }
 
-    public int getId() { return id; }
-    public User getFollower() { return follower; }
-    public User getTarget() { return target; }
-    public FollowStatus getStatus() { return status; }
+    public int getId() {
+        return id;
+    }
+
+    public User getFollower() {
+        return follower;
+    }
+
+    public User getTarget() {
+        return target;
+    }
+
+    public FollowStatus getStatus() {
+        return status;
+    }
 }
 
 class FollowController {
