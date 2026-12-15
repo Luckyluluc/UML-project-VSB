@@ -45,8 +45,8 @@ class UserAccount {
 }
 
 interface AccountRepository {
-    Optional<UserAccount> findByEmail(String email);
-    Optional<UserAccount> findByUsername(String username);
+    Optional<UserAccount> isEmailAvailable(String email);
+    Optional<UserAccount> isUsernameAvailable(String username);
     UserAccount save(UserAccount account);
     int count;
     ArrayList<UserAccount> accounts;
@@ -67,11 +67,11 @@ class RegistrationService {
 
     // Maps to message 1: register(email, username, password)
     public RegistrationResult register(String email, String username, String password) {
-        // 1.1: findByEmail(email)
-        accountRepository.findByEmail(email);
+        // 1.1: isEmailAvailable(email)
+        accountRepository.isEmailAvailable(email);
 
-        // 1.2: findByUsername(username) -> 1.F2 guard when present
-        if (accountRepository.findByUsername(username).isPresent()) {
+        // 1.2: isUsernameAvailable(username) -> 1.F2 guard when present
+        if (accountRepository.isUsernameAvailable(username)) {
             throw new DuplicateUsernameException(username);
         }
 
