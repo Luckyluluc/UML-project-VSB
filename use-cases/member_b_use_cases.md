@@ -16,11 +16,11 @@
   5. The system confirms to the follower that they now follow the target.
 * **Alternative / Failure Scenarios:**
   * **The account is private (branches at step 3):**
-    * The system creates a relation with the state `Pending` and informs the follower that the request has been sent.
+    * The system creates a relation with the state `Pending` and informs the follower that the request has been sent; drop.
   * **The user tries to follow themselves (branches at step 2):**
-    * The system refuses the follow and does not create a relation.
+    * The system refuses the follow and does not create a relation; drop.
   * **The user is blocked (branches at step 2):**
-    * The target has blocked the follower, so the system refuses the follow and does not create a relation.
+    * The target has blocked the follower, so the system refuses the follow and does not create a relation; drop.
 * **Success Postconditions:** A following relation exists between the follower and the target with the state `Accepted` (public account) or `Pending` (private account).
 * **Failure Postconditions:** No following relation is created; there is no change to the system state.
 * **Relevant Business / Design Invariant or Rule:** A user cannot follow themselves; if there is a blocked relation, no follow relation can be created.
@@ -45,9 +45,9 @@
   4. The system confirms that the message has been sent.
 * **Alternative / Failure Scenarios:**
   * **The message is empty or too long (branches at step 2):**
-    * The content is empty or exceeds the character limit, so the system rejects the sending.
+    * The content is empty or exceeds the character limit, so the system rejects the sending, return to step 1 (or drop).
   * **The recipient blocked the sender (branches at step 2):**
-    * The recipient has blocked the sender, so the system rejects the sending of the message.
+    * The recipient has blocked the sender, so the system rejects the sending of the message, drop.
 * **Success Postconditions:** A valid message is attached to the sender and to the recipient.
 * **Failure Postconditions:** No message is created.
 * **Relevant Business / Design Invariant or Rule:** A private message cannot be empty; a blocked user cannot send a private message to the person who blocked them.
