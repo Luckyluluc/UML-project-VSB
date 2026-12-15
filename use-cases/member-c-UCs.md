@@ -16,8 +16,7 @@
    3. moderator determines the report is based and marks it for action  
    4. system hands the report to the action team  
 * **alternative scenario:**  
-   1. branches off at 2: moderator determines the report is NOT based and marks it as resolved  
-   2. system archives the report  
+  branches off at step 2: moderator determines the report is NOT based and marks it as resolved and the scenario stops.
 * **success postconditions:** report marked for action  
 * **failure postconditions:** report marked as resolved   
 * **assumptions/open questions:** Moderation team split in two: review and action.
