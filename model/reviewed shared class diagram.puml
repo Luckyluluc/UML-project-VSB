@@ -1,25 +1,39 @@
 @startuml
 
+enum FollowStatus {
+  PENDING
+  ACCEPTED
+  BLOCKED
+}
+
 class RegistrationService {
 + register(email, username, password)
++ save(account)
 }
 
 class AccountRepository {
-- accounts: User[]
-- accountCount: Int
-+ findByEmail(email: String): User?
-+ findByUsername(username: String): User?
+- accounts: List<User>
+- accountCount: int
++ isEmailAvailable(email: String): boolean
++ isUsernameAvailable(username: String): boolean
 }
 
 class User {
-  - id: String
-  - username: String
-  - role: String
-  + createPost(content, media): Post
-  + reactTo(post, type): Reaction
-  + follow(otherUser): Follow
-  + sendMessage(to, content): PrivateMessage
-  + save()
+- id: String
+- email: String
+- username: String
+- passwordHash: String
+- role: String
+- isPrivate: boolean
+- active: boolean
+- blockedUserIds: String[]
+- FollowRelation[]
+- followers: FollowRelation[]
++ createPost(content, media): Post
++ reactTo(post, type): Reaction
++ follow(otherUser): FollowRelation
++ isBlockedBy(follower: User): boolean
++ sendMessage(to, content): PrivateMessage
 }
 
 class AuthenticationSystem {
@@ -32,46 +46,46 @@ class Session {
 }
 
 class Reaction {
-  - type: String
+- type: String
 }
 
-class Follow {
-- follower: User
-- followed: User
+class FollowRelation {
+- id: int
+- status: FollowStatus
 - createdAt: Date
 }
 
 class PrivateMessage {
-  - content: String
-  - timestamp: DateTime
+- content: String
+- timestamp: DateTime
 }
 
 class Report {
-  - reason: String
+- reason: String
 }
 
 class Post {
-  - id: String
-  - content: String
-  - timestamp: DateTime
+- id: String
+- content: String
+- timestamp: DateTime
 }
 
 class Media {
-  - url: String
+- url: String
 }
 
 class ReportAction {
-  - action: String
+- action: String
 }
 
 User "1" -- "*" Post : author
 User "1" -- "*" Reaction
-User "1" -- "*" Follow : follower
-User "1" -- "*" Follow : followed
+Post "1" -- "*" Reaction : receives
+User "1" -- "*" FollowRelation : follower
+User "1" -- "*" FollowRelation : followed
+FollowRelation ..> FollowStatus : status
 User "1" --- "*" PrivateMessage : sender
 User "1" -- "*" PrivateMessage : recipient
-
-
 
 Post "1" -- "0..1" Media: Attach
 Post "1" -- "*" Report
@@ -81,10 +95,11 @@ User "1" -- "0..*" Report: report
 User "1" -- "*" Report: moderate
 User "1" ----- "*" ReportAction: moderate
 
-
-RegistrationService "1" --|> "*" User: creates
-AuthenticationSystem "1" --|> "*" Session: creates
-RegistrationService "1" -- "1" AccountRepository: uses
+RegistrationService "1" --|> "*" User: <<create>>
+AuthenticationSystem "1" --|> "*" Session: <<create>>
+RegistrationService "1" -- "1" AccountRepository: checks
 RegistrationService "1" -- "1" AuthenticationSystem: first_session
 AccountRepository "1" -- "1" AuthenticationSystem: checks
+
+
 @enduml
