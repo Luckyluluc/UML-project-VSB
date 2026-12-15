@@ -20,9 +20,9 @@
 
 ### Alternative / Failure Scenarios
 * **Empty submission (at step 4):** The content is empty and no media is attached.
-  * *System response:* Rejects the submission with `"post cannot be empty"`; no post is created.
+  * *System response:* Rejects the submission with `"post cannot be empty"`; no post is created. Control returns to author : User
 * **Invalid session (at step 2):** The session has expired or is invalid.
-  * *System response:* Rejects the action and redirects to authentication; no post is created.
+  * *System response:* Rejects the action and redirects to authentication; no post is created. Control returns to author : User
 
 ### Postconditions
 * **Success:** A new `Post` exists, linked to the author, and is visible in followers' feeds.
